@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hair House Salon Barber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6ECF3; --surface:#FFFFFF; --ink:#2B1330; --muted:#6E5875;
+  --accent:#D6336C; --accent-ink:#FFFFFF; --gold:#E3A857; --line:#E2CFDD;
+  --strand:#D6336C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1E0F24; --surface:#2B1733; --ink:#F6E9F2; --muted:#BBA3C2;
+    --accent:#FF5C93; --accent-ink:#2B1330; --gold:#F0B96A; --line:#44274F; --strand:#FF5C93;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1E0F24; --surface:#2B1733; --ink:#F6E9F2; --muted:#BBA3C2;
+  --accent:#FF5C93; --accent-ink:#2B1330; --gold:#F0B96A; --line:#44274F; --strand:#FF5C93;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Bricolage Grotesque','Figtree',sans-serif;line-height:1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1040px;margin:0 auto}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;text-decoration:none}
+nav a{margin-left:20px;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero h1{font-size:clamp(3rem,11vw,7rem);line-height:.95;font-weight:800;letter-spacing:-.04em;position:relative;z-index:2}
+.hero p{max-width:30em;font-size:1.2rem;color:var(--muted);position:relative;z-index:2;margin:24px 0 32px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:14px 28px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;position:relative;z-index:2}
+.btn:hover{filter:brightness(1.08)}
+.strands{position:absolute;right:-60px;top:0;width:75%;height:100%;z-index:1;opacity:.9}
+.strands path{fill:none;stroke:var(--strand);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out forwards}
+.strands path:nth-child(even){stroke:var(--gold)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.strands path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+section{padding:72px 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 36px}
+
+/* Services */
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.menu h3{font-size:1.35rem;font-weight:700}
+.menu span.d{color:var(--muted);font-size:.95rem;grid-column:1}
+.menu .p{grid-row:1;grid-column:2;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.3rem;color:var(--accent)}
+
+/* Team + hours */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h3{font-size:1.5rem;margin-bottom:14px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.hours li:last-child{border:0}
+.team p{margin:0 0 10px}
+.team b{font-family:'Bricolage Grotesque',sans-serif}
+
+/* Booking */
+.book{background:var(--ink);color:var(--bg);border-radius:28px;padding:48px 32px}
+.book h2{color:var(--bg)}
+.book .lead{color:var(--line)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+label{display:flex;flex-direction:column;font-size:.9rem;gap:6px;font-weight:500}
+input,select{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#2B1330}
+.full{grid-column:1/-1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .book{background:var(--surface);color:var(--ink)} :root:not([data-theme="light"]) .book h2{color:var(--ink)}}
+footer{padding:40px 24px 56px;text-align:center;color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.two,form{grid-template-columns:1fr}nav a:not(:last-child){display:none}.strands{width:100%;opacity:.55}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio">Hair House</a>
+  <nav><a href="#servicios">Servicios</a><a href="#visita">Visítanos</a><a href="#cita">Agenda tu cita</a></nav>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <svg class="strands" viewBox="0 0 700 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path d="M700 0 C 520 60, 640 160, 470 220 S 380 360, 240 400 S 120 480, 0 520"/>
+    <path d="M700 40 C 560 110, 660 200, 520 260 S 440 380, 300 430 S 180 500, 90 520"/>
+    <path d="M700 90 C 600 150, 690 240, 570 300 S 500 400, 380 450 S 280 510, 210 520"/>
+    <path d="M700 140 C 630 190, 700 280, 620 340 S 560 420, 470 470 S 400 510, 350 520"/>
+    <path d="M700 0 C 450 30, 560 130, 380 170 S 270 300, 120 330 S 40 400, 0 430"/>
+    <path d="M700 190 C 660 230, 700 310, 660 370 S 620 440, 560 480"/>
+  </svg>
+  <div class="wrap">
+    <h1>Hair House<br>Salon Barber</h1>
+    <p>Corte para dama y caballero, color, cejas, pestañas y pedicura en San Mateo Tezoquipan. Todo en un solo lugar.</p>
+    <a class="btn" href="#cita">Agenda tu cita</a>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>Servicios y precios</h2>
+    <p class="lead">Pregunta por el precio de cada servicio en el salón o por WhatsApp.</p>
+    <ul class="menu">
+      <li><h3>Corte de cabello para dama</h3><span class="p">Consulta</span><span class="d">Corte al estilo que prefieras.</span></li>
+      <li><h3>Corte de cabello para caballero</h3><span class="p">Consulta</span><span class="d">Corte limpio y bien acabado.</span></li>
+      <li><h3>Efectos de color</h3><span class="p">Consulta</span><span class="d">Cambia tu look con color y efectos en el cabello.</span></li>
+      <li><h3>Planchado de cejas</h3><span class="p">Consulta</span><span class="d">Cejas peinadas y definidas, con efecto de volumen.</span></li>
+      <li><h3>Diseño de cejas</h3><span class="p">Consulta</span><span class="d">Forma que va con tu rostro.</span></li>
+      <li><h3>Rizado de pestañas</h3><span class="p">Consulta</span><span class="d">Pestañas con curvatura para una mirada más abierta.</span></li>
+      <li><h3>Pestañas</h3><span class="p">Consulta</span><span class="d">Más largo y más densidad para tu mirada.</span></li>
+      <li><h3>Pedicura</h3><span class="p">Consulta</span><span class="d">Cuidado y arreglo de tus pies.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap two">
+    <div class="card team">
+      <h3>Te atiende Jessica</h3>
+      <p><b>Cabello:</b> corte para dama y caballero, y efectos de color.</p>
+      <p><b>Mirada:</b> diseño y planchado de cejas, rizado de pestañas y pestañas.</p>
+      <p><b>Manos y pies:</b> pedicura.</p>
+    </div>
+    <div class="card">
+      <h3>Horario y ubicación</h3>
+      <ul class="hours">
+        <li><span>Horario de atención</span><span>10:00 – 18:00</span></li>
+      </ul>
+      <p style="margin:16px 0 0;color:var(--muted)">Calle Leandro Valle 2, C.P. 56647, San Mateo Tezoquipan Miraflores, Estado de México.<br>WhatsApp: 56 3125 6176</p>
+    </div>
+  </div>
+</section>
+
+<section id="cita">
+  <div class="wrap">
+    <div class="book">
+      <h2>Agenda tu cita</h2>
+      <p class="lead">Llena los datos y se abrirá WhatsApp para que le envíes tu mensaje a Jessica.</p>
+      <form id="f">
+        <label>Tu nombre<input id="n" required autocomplete="name"></label>
+        <label>Servicio
+          <select id="s">
+            <option>Corte de cabello para dama</option><option>Corte de cabello para caballero</option><option>Efectos de color</option>
+            <option>Planchado de cejas</option><option>Diseño de cejas</option><option>Rizado de pestañas</option><option>Pestañas</option><option>Pedicura</option>
+          </select>
+        </label>
+        <label>Día<input id="d" type="date" required></label>
+        <label>Hora preferida<input id="h" type="time" required min="10:00" max="18:00"></label>
+        <button class="btn full" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Hair House Salon Barber. San Mateo Tezoquipan Miraflores, Estado de México.</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t='Hola, soy '+n.value+'. Quiero una cita para '+s.value+' el '+d.value+' a las '+h.value+'.';
+  window.open('https://wa.me/525631256176?text='+encodeURIComponent(t),'_blank','noopener');
+});
+</script>
+</body>
+</html>
